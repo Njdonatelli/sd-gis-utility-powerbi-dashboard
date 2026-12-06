@@ -1,0 +1,47 @@
+table DimServiceType
+
+	column ServiceTypeKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ServiceTypeKey
+
+	column ServiceName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ServiceName
+
+	column ServiceDepartmentLabel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ServiceDepartmentLabel
+
+	column AssetCategory
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AssetCategory
+
+	column DepartmentCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: DepartmentCode
+
+	hierarchy AssetHierarchy
+		level AssetCategory
+			column: AssetCategory
+		level ServiceName
+			column: ServiceName
+		level ServiceDepartmentLabel
+			column: ServiceDepartmentLabel
+
+	partition DimServiceType = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\dim_service_type.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders,{{"ServiceTypeKey", Int64.Type}, {"ServiceName", type text}, {"ServiceDepartmentLabel", type text}, {"AssetCategory", type text}, {"DepartmentCode", type text}})
+				in
+				    Typed

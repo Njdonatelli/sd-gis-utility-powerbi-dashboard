@@ -1,0 +1,42 @@
+table DimDistrict
+
+	column DistrictKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: DistrictKey
+
+	column DistrictLabel
+		dataType: string
+		sortByColumn: DistrictKey
+		summarizeBy: none
+		sourceColumn: DistrictLabel
+
+	column DistrictArea
+		dataType: string
+		sortByColumn: DistrictKey
+		summarizeBy: none
+		sourceColumn: DistrictArea
+
+	column RegionZone
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RegionZone
+
+	column ManagerEmail
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: ManagerEmail
+
+	partition DimDistrict = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\dim_district.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders,{{"DistrictKey", Int64.Type}, {"DistrictLabel", type text}, {"DistrictArea", type text}, {"RegionZone", type text}, {"ManagerEmail", type text}})
+				in
+				    Typed

@@ -1,0 +1,50 @@
+{
+  "source": "City of San Diego Open Data Portal (Get It Done 311, 2025-2026)",
+  "sampling": "Full population (zero downsampling; 100% of validated utility/infrastructure records)",
+  "fact_rows": 118957,
+  "dim_date_rows": 730,
+  "dim_district_rows": 9,
+  "dim_service_type_rows": 36,
+  "distinct_service_names": 10,
+  "closed_requests": 85184,
+  "referred_requests": 8986,
+  "open_backlog": 24787,
+  "closure_rate_pct": 71.6,
+  "referred_rate_pct": 7.6,
+  "sla30_rate_pct": 77.2,
+  "median_close_days": 5.0,
+  "mean_close_days": 36.9,
+  "min_date": "2025-01-01",
+  "max_date": "2026-12-04",
+  "dropped_negative_duration_rows": 2,
+  "by_category_sla": {
+    "Electrical & Street Lighting": {
+      "total_requests": 16648,
+      "closed_requests": 7100,
+      "median_close_days": 97.0,
+      "mean_close_days": 147.0,
+      "sla30_rate_pct": 28.9
+    },
+    "Stormwater & Drainage": {
+      "total_requests": 10629,
+      "closed_requests": 8027,
+      "median_close_days": 13.0,
+      "mean_close_days": 57.4,
+      "sla30_rate_pct": 63.0
+    },
+    "Roadway & ROW Infrastructure": {
+      "total_requests": 64416,
+      "closed_requests": 45099,
+      "median_close_days": 4.0,
+      "mean_close_days": 24.6,
+      "sla30_rate_pct": 82.4
+    },
+    "Traffic Signals & Controls": {
+      "total_requests": 27264,
+      "closed_requests": 24958,
+      "median_close_days": 3.0,
+      "mean_close_days": 20.9,
+      "sla30_rate_pct": 86.2
+    }
+  }
+}

@@ -1,0 +1,37 @@
+ServiceTypeKey,ServiceName,ServiceDepartmentLabel,AssetCategory,DepartmentCode
+1,Pothole,Pothole (Storm Water Code Enforcement),Stormwater & Drainage,Storm Water Code Enforcement
+2,Pothole,Pothole (TSW),Roadway & ROW Infrastructure,TSW
+3,Pothole,Pothole (Traffic Engineering),Roadway & ROW Infrastructure,Traffic Engineering
+4,ROW Maintenance,ROW Maintenance (ESD Complaint/Report),Roadway & ROW Infrastructure,ESD Complaint/Report
+5,ROW Maintenance,ROW Maintenance (Parks & Recreation),Roadway & ROW Infrastructure,Parks & Recreation
+6,ROW Maintenance,ROW Maintenance (Storm Water Code Enforcement),Stormwater & Drainage,Storm Water Code Enforcement
+7,ROW Maintenance,ROW Maintenance (TSW),Roadway & ROW Infrastructure,TSW
+8,ROW Maintenance,ROW Maintenance (TSW ROW),Roadway & ROW Infrastructure,TSW ROW
+9,ROW Maintenance,ROW Maintenance (Traffic Engineering),Roadway & ROW Infrastructure,Traffic Engineering
+10,Sidewalk Repair Issue,Sidewalk Repair Issue (DSD),Roadway & ROW Infrastructure,DSD
+11,Sidewalk Repair Issue,Sidewalk Repair Issue (ESD Complaint/Report),Roadway & ROW Infrastructure,ESD Complaint/Report
+12,Sidewalk Repair Issue,Sidewalk Repair Issue (Parks & Recreation),Roadway & ROW Infrastructure,Parks & Recreation
+13,Sidewalk Repair Issue,Sidewalk Repair Issue (Storm Water Code Enforcement),Stormwater & Drainage,Storm Water Code Enforcement
+14,Sidewalk Repair Issue,Sidewalk Repair Issue (TSW),Roadway & ROW Infrastructure,TSW
+15,Sidewalk Repair Issue,Sidewalk Repair Issue (Traffic Engineering),Roadway & ROW Infrastructure,Traffic Engineering
+16,Stormwater,Stormwater (ESD Complaint/Report),Stormwater & Drainage,ESD Complaint/Report
+17,Stormwater,Stormwater (Parks & Recreation),Stormwater & Drainage,Parks & Recreation
+18,Stormwater,Stormwater (Storm Water Code Enforcement),Stormwater & Drainage,Storm Water Code Enforcement
+19,Stormwater,Stormwater (TSW),Stormwater & Drainage,TSW
+20,Stormwater,Stormwater (Traffic Engineering),Stormwater & Drainage,Traffic Engineering
+21,Stormwater Code Enforcement,Stormwater Code Enforcement (ESD Complaint/Report),Stormwater & Drainage,ESD Complaint/Report
+22,Stormwater Code Enforcement,Stormwater Code Enforcement (Parks & Recreation),Stormwater & Drainage,Parks & Recreation
+23,Stormwater Code Enforcement,Stormwater Code Enforcement (Storm Water Code Enforcement),Stormwater & Drainage,Storm Water Code Enforcement
+24,Stormwater Code Enforcement,Stormwater Code Enforcement (TSW),Stormwater & Drainage,TSW
+25,Street Light Maintenance,Street Light Maintenance (DSD),Electrical & Street Lighting,DSD
+26,Street Light Maintenance,Street Light Maintenance (TSW),Electrical & Street Lighting,TSW
+27,Street Light Maintenance,Street Light Maintenance (Traffic Engineering),Electrical & Street Lighting,Traffic Engineering
+28,Street Sweeping,Street Sweeping (ESD Complaint/Report),Roadway & ROW Infrastructure,ESD Complaint/Report
+29,Street Sweeping,Street Sweeping (Storm Water Code Enforcement),Stormwater & Drainage,Storm Water Code Enforcement
+30,Street Sweeping,Street Sweeping (TSW),Roadway & ROW Infrastructure,TSW
+31,Street Sweeping,Street Sweeping (Traffic Engineering),Roadway & ROW Infrastructure,Traffic Engineering
+32,Traffic Sign Maintenance,Traffic Sign Maintenance (TSW),Traffic Signals & Controls,TSW
+33,Traffic Signal Issue,Traffic Signal Issue (TSW),Traffic Signals & Controls,TSW
+34,Traffic Signal Issue,Traffic Signal Issue (Traffic Engineering),Traffic Signals & Controls,Traffic Engineering
+35,Traffic Signal Timing,Traffic Signal Timing (TSW),Traffic Signals & Controls,TSW
+36,Traffic Signal Timing,Traffic Signal Timing (Traffic Engineering),Traffic Signals & Controls,Traffic Engineering

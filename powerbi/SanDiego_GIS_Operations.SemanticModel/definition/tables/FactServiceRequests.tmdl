@@ -1,0 +1,218 @@
+table FactServiceRequests
+
+	measure 'Total Requests' = COUNTROWS(FactServiceRequests)
+		formatString: #,0
+		displayFolder: 01 Core KPIs
+
+	measure 'Closed Requests' = CALCULATE([Total Requests], FactServiceRequests[IsClosed] = 1)
+		formatString: #,0
+		displayFolder: 01 Core KPIs
+
+	measure 'Referred Requests' = CALCULATE([Total Requests], FactServiceRequests[IsReferred] = 1)
+		formatString: #,0
+		displayFolder: 01 Core KPIs
+
+	measure 'Open Backlog' = CALCULATE([Total Requests], FactServiceRequests[IsClosed] = 0, FactServiceRequests[IsReferred] = 0)
+		formatString: #,0
+		displayFolder: 01 Core KPIs
+
+	measure 'Closure Rate %' = DIVIDE([Closed Requests], [Total Requests], 0)
+		formatString: 0.0%
+		displayFolder: 01 Core KPIs
+
+	measure 'Requests Within 30D SLA' = CALCULATE([Total Requests], FactServiceRequests[IsWithinSLA30] = 1)
+		formatString: #,0
+		displayFolder: 02 SLA & Resolution
+
+	measure '30-Day SLA Compliance %' = DIVIDE([Requests Within 30D SLA], [Closed Requests], 0)
+		formatString: 0.0%
+		displayFolder: 02 SLA & Resolution
+
+	measure 'Avg Resolution Days' = CALCULATE(AVERAGE(FactServiceRequests[CaseAgeDays]), FactServiceRequests[IsClosed] = 1)
+		formatString: 0.0
+		displayFolder: 02 SLA & Resolution
+
+	measure 'Median Resolution Days' = CALCULATE(MEDIAN(FactServiceRequests[CaseAgeDays]), FactServiceRequests[IsClosed] = 1)
+		formatString: 0.0
+		displayFolder: 02 SLA & Resolution
+
+	measure 'Avg Open Backlog Age (Days)' = CALCULATE(AVERAGE(FactServiceRequests[CaseAgeDays]), FactServiceRequests[IsClosed] = 0, FactServiceRequests[IsReferred] = 0)
+		formatString: 0.0
+		displayFolder: 02 SLA & Resolution
+
+	measure 'Latest Fact Date' = CALCULATE(MAX(DimDate[Date]), ALL(DimDate), DimDate[HasFactData] = 1)
+		formatString: Short Date
+		displayFolder: 03 Time Intelligence
+
+	measure 'Requests YTD' = TOTALYTD([Total Requests], DimDate[Date])
+		formatString: #,0
+		displayFolder: 03 Time Intelligence
+
+	measure 'Requests Prior Year' =
+			VAR MaxFact = [Latest Fact Date]
+			VAR CappedDates =
+			    FILTER(
+			        VALUES(DimDate[Date]),
+			        DimDate[Date] <= MaxFact
+			    )
+			RETURN
+			    CALCULATE([Total Requests], SAMEPERIODLASTYEAR(CappedDates))
+		formatString: #,0
+		displayFolder: 03 Time Intelligence
+
+	measure 'Requests YoY %' =
+			VAR CurrentVal = [Total Requests]
+			VAR PriorVal = [Requests Prior Year]
+			RETURN
+			    DIVIDE(CurrentVal - PriorVal, PriorVal)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Time Intelligence
+
+	measure 'Rolling 30-Day Requests' =
+			VAR AnchorDate = MIN(MAX(DimDate[Date]), [Latest Fact Date])
+			RETURN
+			    CALCULATE(
+			        [Total Requests],
+			        DATESINPERIOD(DimDate[Date], AnchorDate, -30, DAY)
+			    )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence
+
+	measure 'Closures by Close Date' =
+			CALCULATE(
+			    [Closed Requests],
+			    USERELATIONSHIP(FactServiceRequests[DateClosedKey], DimDate[DateKey])
+			)
+		formatString: #,0
+		displayFolder: 04 Role-Playing & Share
+
+	measure 'Net Backlog Delta' = [Total Requests] - [Closures by Close Date] - [Referred Requests]
+		formatString: +#,0;-#,0;0
+		displayFolder: 04 Role-Playing & Share
+
+	measure '% of Selected Category' =
+			DIVIDE(
+			    [Total Requests],
+			    CALCULATE([Total Requests], ALLSELECTED(DimServiceType[AssetCategory]))
+			)
+		formatString: 0.0%
+		displayFolder: 04 Role-Playing & Share
+
+	measure '% of All Selected Requests' =
+			DIVIDE(
+			    [Total Requests],
+			    CALCULATE([Total Requests], ALLSELECTED(FactServiceRequests))
+			)
+		formatString: 0.0%
+		displayFolder: 04 Role-Playing & Share
+
+	column ServiceRequestID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: ServiceRequestID
+
+	column DateRequestedKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: DateRequestedKey
+
+	column DateClosedKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: DateClosedKey
+
+	column RequestHour
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: RequestHour
+
+	column DistrictKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: DistrictKey
+
+	column ServiceTypeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ServiceTypeKey
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+	column CaseOrigin
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CaseOrigin
+
+	column CommunityPlan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CommunityPlan
+
+	column ZipCode
+		dataType: string
+		dataCategory: PostalCode
+		summarizeBy: none
+		sourceColumn: ZipCode
+
+	column Latitude
+		dataType: double
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitude
+
+	column Longitude
+		dataType: double
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitude
+
+	column CaseAgeDays
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: CaseAgeDays
+
+	column IsClosed
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: IsClosed
+
+	column IsReferred
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: IsReferred
+
+	column IsWithinSLA30
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: IsWithinSLA30
+
+	partition FactServiceRequests = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\fact_service_requests.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    NullBlankKeys = Table.ReplaceValue(PromotedHeaders, "", null, Replacer.ReplaceValue, {"DateClosedKey", "ZipCode"}),
+				    Typed = Table.TransformColumnTypes(NullBlankKeys,{{"ServiceRequestID", type text}, {"DateRequestedKey", Int64.Type}, {"DateClosedKey", Int64.Type}, {"RequestHour", Int64.Type}, {"DistrictKey", Int64.Type}, {"ServiceTypeKey", Int64.Type}, {"Status", type text}, {"CaseOrigin", type text}, {"CommunityPlan", type text}, {"ZipCode", type text}, {"Latitude", type number}, {"Longitude", type number}, {"CaseAgeDays", type number}, {"IsClosed", Int64.Type}, {"IsReferred", Int64.Type}, {"IsWithinSLA30", Int64.Type}})
+				in
+				    Typed

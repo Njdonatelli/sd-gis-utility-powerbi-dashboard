@@ -1,0 +1,11 @@
+.cache_raw/
+.impeccable/
+.pytest_cache/
+.self-eval-scores.jsonl
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+powerbi/*.Report/.pbi/localSettings.json
+powerbi/*.SemanticModel/.pbi/cache.abf
+powerbi/*.SemanticModel/.pbi/localSettings.json

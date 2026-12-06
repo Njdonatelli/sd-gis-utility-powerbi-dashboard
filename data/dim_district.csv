@@ -1,0 +1,10 @@
+DistrictKey,DistrictLabel,DistrictArea,RegionZone,ManagerEmail
+1,District 1,District 1 - La Jolla / Carmel Valley,Coastal / North,district1.manager@example.com
+2,District 2,District 2 - Point Loma / Pacific Beach,Coastal / North,district2.manager@example.com
+3,District 3,District 3 - Downtown / North Park / Hillcrest,Central Urban,district3.manager@example.com
+4,District 4,District 4 - Encanto / Oak Park / Skyline,South / Southeast,district4.manager@example.com
+5,District 5,District 5 - Rancho Bernardo / Scripps Ranch,Coastal / North,district5.manager@example.com
+6,District 6,District 6 - Mira Mesa / Kearny Mesa,Coastal / North,district6.manager@example.com
+7,District 7,District 7 - Mission Valley / Tierrasanta / San Carlos,Central Urban,district7.manager@example.com
+8,District 8,District 8 - Barrio Logan / San Ysidro / Otay Mesa,South / Southeast,district8.manager@example.com
+9,District 9,District 9 - Mid-City / College Area / Kensington,Central Urban,district9.manager@example.com

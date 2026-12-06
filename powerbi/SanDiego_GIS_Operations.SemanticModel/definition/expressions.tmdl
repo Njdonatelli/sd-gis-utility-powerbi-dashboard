@@ -1,0 +1,1 @@
+expression DataFolderPath = "C:\path\to\sd-gis-utility-powerbi-dashboard\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

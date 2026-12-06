@@ -1,0 +1,16 @@
+relationship FactRequests_DimDate_Requested
+	fromColumn: FactServiceRequests.DateRequestedKey
+	toColumn: DimDate.DateKey
+
+relationship FactRequests_DimDate_Closed
+	isActive: false
+	fromColumn: FactServiceRequests.DateClosedKey
+	toColumn: DimDate.DateKey
+
+relationship FactRequests_DimDistrict
+	fromColumn: FactServiceRequests.DistrictKey
+	toColumn: DimDistrict.DistrictKey
+
+relationship FactRequests_DimServiceType
+	fromColumn: FactServiceRequests.ServiceTypeKey
+	toColumn: DimServiceType.ServiceTypeKey

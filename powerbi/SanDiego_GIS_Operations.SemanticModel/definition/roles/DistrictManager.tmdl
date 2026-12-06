@@ -1,0 +1,4 @@
+role DistrictManager
+	modelPermission: read
+
+	tablePermission DimDistrict = [ManagerEmail] == USERPRINCIPALNAME()

@@ -1,0 +1,142 @@
+{
+  "config": "{\"version\":\"5.59\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU10\",\"version\":\"5.59\",\"type\":2}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Executive Operations",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSectionExec",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"kpiTotal\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":20,\"z\":1000,\"width\":236,\"height\":110,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactServiceRequests.Total Requests\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"FactServiceRequests\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Requests\"},\"Name\":\"FactServiceRequests.Total Requests\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total Requests'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.0,
+          "width": 236.0,
+          "x": 20.0,
+          "y": 20.0,
+          "z": 1000.0
+        },
+        {
+          "config": "{\"name\":\"kpiClosed\",\"layouts\":[{\"id\":0,\"position\":{\"x\":270,\"y\":20,\"z\":2000,\"width\":236,\"height\":110,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactServiceRequests.Closed Requests\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"FactServiceRequests\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Closed Requests\"},\"Name\":\"FactServiceRequests.Closed Requests\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Municipal Closures'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.0,
+          "width": 236.0,
+          "x": 270.0,
+          "y": 20.0,
+          "z": 2000.0
+        },
+        {
+          "config": "{\"name\":\"kpiOpen\",\"layouts\":[{\"id\":0,\"position\":{\"x\":520,\"y\":20,\"z\":3000,\"width\":236,\"height\":110,\"tabOrder\":3000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactServiceRequests.Open Backlog\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"FactServiceRequests\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Open Backlog\"},\"Name\":\"FactServiceRequests.Open Backlog\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Open Backlog'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.0,
+          "width": 236.0,
+          "x": 520.0,
+          "y": 20.0,
+          "z": 3000.0
+        },
+        {
+          "config": "{\"name\":\"kpiSla\",\"layouts\":[{\"id\":0,\"position\":{\"x\":770,\"y\":20,\"z\":4000,\"width\":236,\"height\":110,\"tabOrder\":4000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactServiceRequests.30-Day SLA Compliance %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"FactServiceRequests\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"30-Day SLA Compliance %\"},\"Name\":\"FactServiceRequests.30-Day SLA Compliance %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'30-Day SLA %'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.0,
+          "width": 236.0,
+          "x": 770.0,
+          "y": 20.0,
+          "z": 4000.0
+        },
+        {
+          "config": "{\"name\":\"kpiMed\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1020,\"y\":20,\"z\":5000,\"width\":240,\"height\":110,\"tabOrder\":5000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactServiceRequests.Median Resolution Days\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"FactServiceRequests\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Median Resolution Days\"},\"Name\":\"FactServiceRequests.Median Resolution Days\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Median Resolution (Days)'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.0,
+          "width": 240.0,
+          "x": 1020.0,
+          "y": 20.0,
+          "z": 5000.0
+        },
+        {
+          "config": "{\"name\":\"barCategory\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":150,\"z\":6000,\"width\":600,\"height\":540,\"tabOrder\":6000}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"DimServiceType.AssetCategory\",\"active\":true}],\"Y\":[{\"queryRef\":\"FactServiceRequests.Total Requests\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"DimServiceType\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"FactServiceRequests\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"AssetCategory\"},\"Name\":\"DimServiceType.AssetCategory\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Requests\"},\"Name\":\"FactServiceRequests.Total Requests\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Requests by Utility & Infrastructure Asset Category'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 540.0,
+          "width": 600.0,
+          "x": 20.0,
+          "y": 150.0,
+          "z": 6000.0
+        },
+        {
+          "config": "{\"name\":\"tblDistrict\",\"layouts\":[{\"id\":0,\"position\":{\"x\":640,\"y\":150,\"z\":7000,\"width\":620,\"height\":540,\"tabOrder\":7000}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"DimDistrict.DistrictArea\"},{\"queryRef\":\"FactServiceRequests.Total Requests\"},{\"queryRef\":\"FactServiceRequests.Closure Rate %\"},{\"queryRef\":\"FactServiceRequests.30-Day SLA Compliance %\"},{\"queryRef\":\"FactServiceRequests.Median Resolution Days\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"DimDistrict\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"FactServiceRequests\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"DistrictArea\"},\"Name\":\"DimDistrict.DistrictArea\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Requests\"},\"Name\":\"FactServiceRequests.Total Requests\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Closure Rate %\"},\"Name\":\"FactServiceRequests.Closure Rate %\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"30-Day SLA Compliance %\"},\"Name\":\"FactServiceRequests.30-Day SLA Compliance %\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Median Resolution Days\"},\"Name\":\"FactServiceRequests.Median Resolution Days\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Council District Operational Performance'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 540.0,
+          "width": 620.0,
+          "x": 640.0,
+          "y": 150.0,
+          "z": 7000.0
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "GIS Spatial Hotspots",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSectionGIS",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"mapIncidents\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":20,\"z\":1000,\"width\":740,\"height\":670,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"map\",\"projections\":{\"Y\":[{\"queryRef\":\"FactServiceRequests.Latitude\"}],\"X\":[{\"queryRef\":\"FactServiceRequests.Longitude\"}],\"Series\":[{\"queryRef\":\"DimServiceType.AssetCategory\"}],\"Size\":[{\"queryRef\":\"FactServiceRequests.Total Requests\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"FactServiceRequests\",\"Type\":0},{\"Name\":\"s\",\"Entity\":\"DimServiceType\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Latitude\"},\"Name\":\"FactServiceRequests.Latitude\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Longitude\"},\"Name\":\"FactServiceRequests.Longitude\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"AssetCategory\"},\"Name\":\"DimServiceType.AssetCategory\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Requests\"},\"Name\":\"FactServiceRequests.Total Requests\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'San Diego Infrastructure Incident Map (Latitude / Longitude)'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 670.0,
+          "width": 740.0,
+          "x": 20.0,
+          "y": 20.0,
+          "z": 1000.0
+        },
+        {
+          "config": "{\"name\":\"tblCommunity\",\"layouts\":[{\"id\":0,\"position\":{\"x\":780,\"y\":20,\"z\":2000,\"width\":480,\"height\":670,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"FactServiceRequests.CommunityPlan\"},{\"queryRef\":\"FactServiceRequests.Total Requests\"},{\"queryRef\":\"FactServiceRequests.Open Backlog\"},{\"queryRef\":\"FactServiceRequests.Avg Open Backlog Age (Days)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"FactServiceRequests\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"CommunityPlan\"},\"Name\":\"FactServiceRequests.CommunityPlan\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Requests\"},\"Name\":\"FactServiceRequests.Total Requests\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Open Backlog\"},\"Name\":\"FactServiceRequests.Open Backlog\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Avg Open Backlog Age (Days)\"},\"Name\":\"FactServiceRequests.Avg Open Backlog Age (Days)\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Community Plan Open Backlog Priority'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 670.0,
+          "width": 480.0,
+          "x": 780.0,
+          "y": 20.0,
+          "z": 2000.0
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "SLA & Time Intelligence",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSectionSLA",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"lineInflowClosure\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":20,\"z\":1000,\"width\":1240,\"height\":340,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"DimDate.YearMonth\",\"active\":true}],\"Y\":[{\"queryRef\":\"FactServiceRequests.Total Requests\"},{\"queryRef\":\"FactServiceRequests.Closures by Close Date\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"DimDate\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"FactServiceRequests\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"YearMonth\"},\"Name\":\"DimDate.YearMonth\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Requests\"},\"Name\":\"FactServiceRequests.Total Requests\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Closures by Close Date\"},\"Name\":\"FactServiceRequests.Closures by Close Date\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Monthly Request Inflow vs. Municipal Closures by Close Date'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 340.0,
+          "width": 1240.0,
+          "x": 20.0,
+          "y": 20.0,
+          "z": 1000.0
+        },
+        {
+          "config": "{\"name\":\"tblCategorySla\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":380,\"z\":2000,\"width\":1240,\"height\":310,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"DimServiceType.AssetCategory\"},{\"queryRef\":\"FactServiceRequests.Closed Requests\"},{\"queryRef\":\"FactServiceRequests.Referred Requests\"},{\"queryRef\":\"FactServiceRequests.Median Resolution Days\"},{\"queryRef\":\"FactServiceRequests.Avg Resolution Days\"},{\"queryRef\":\"FactServiceRequests.30-Day SLA Compliance %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"DimServiceType\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"FactServiceRequests\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"AssetCategory\"},\"Name\":\"DimServiceType.AssetCategory\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Closed Requests\"},\"Name\":\"FactServiceRequests.Closed Requests\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Referred Requests\"},\"Name\":\"FactServiceRequests.Referred Requests\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Median Resolution Days\"},\"Name\":\"FactServiceRequests.Median Resolution Days\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Avg Resolution Days\"},\"Name\":\"FactServiceRequests.Avg Resolution Days\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"30-Day SLA Compliance %\"},\"Name\":\"FactServiceRequests.30-Day SLA Compliance %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Resolution SLA Breakdown by Asset Category (Excludes External Referrals)'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 310.0,
+          "width": 1240.0,
+          "x": 20.0,
+          "y": 380.0,
+          "z": 2000.0
+        }
+      ],
+      "width": 1280.0
+    }
+  ]
+}
