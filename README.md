@@ -1,6 +1,6 @@
 # San Diego Municipal GIS & Utility Operations — SLA Backlog Diagnosis (Power BI `.pbip` + TMDL)
 
-**Author:** Nick Donatelli (`Njdonatelli`) · **Data:** City of San Diego Open Data Portal (*Get It Done 311*, 2025–2026)
+**Author:** Nick Donatelli (`Njdonatelli`) · **Data:** City of San Diego Open Data Portal (*Get It Done 311*, 2025–2026) · **Live Web Preview:** [GitHub Pages Interactive Demo](https://njdonatelli.github.io/sd-gis-utility-powerbi-dashboard/)
 
 An operational Power BI Star Schema analysis of **118,957** real municipal GIS and utility infrastructure service requests across all **9 San Diego Council Districts** (`2025-01-01` through `2026-12-04`, full population — zero downsampling).
 
@@ -52,7 +52,9 @@ erDiagram
 
 - **Full-Population Real Data (`118,957` rows):** Zero downsampling; only **2** genuine negative-calendar-date anomalies (`date_closed < date_requested` date) were dropped, while all legitimate same-day closures (`0` calendar days, where `date_closed` is date-only in `datasd.org`) are preserved.
 - **Canonical TMDL & Power Query Hygiene:** Verified against `Microsoft.AnalysisServices.Tabular.TmdlSerializer` (single `isKey` column per dimension table, `DataFolderPath` parameter isolated in `definition/expressions.tmdl`, `QuoteStyle=QuoteStyle.Csv` on all 4 partitions, explicit `""` → `null` replacement on `DateClosedKey` and `ZipCode` prior to `Int64.Type` casting, and zero `returnErrorValuesAsNull` error masking).
-- **Role-Playing & Partial-Year Time Intelligence:** `DimDate` (`dataCategory: Time`, Auto date/time disabled, `HasFactData` flag) powers an active `DateRequestedKey` link and an inactive `DateClosedKey` link activated via `USERELATIONSHIP()`. Prior-year and rolling-30-day measures cap cleanly to `[Latest Fact Date]` (`2026-12-04`) to prevent partial-year YoY bias and empty trailing-month windows.
+- **Role-Playing & Partial-Year Time Intelligence:** `DimDate` (`dataCategory: Time`, Auto date/time disabled, `HasFactData`, and `IsCompleteMonth` flags) powers an active `DateRequestedKey` link and an inactive `DateClosedKey` link activated via `USERELATIONSHIP()`. Prior-year and rolling-30-day measures cap cleanly to `[Latest Fact Date]` (`2026-12-04`) to prevent partial-year YoY bias, and the monthly trend visual filters `IsCompleteMonth = 1` to avoid partial-month cliff drops.
+- **Native Power BI Mobile Layouts + 1:1 GitHub Pages Web Preview:** All 11 visuals across all 3 pages carry native `324px` Power BI Mobile portrait layouts (`layoutOptimization: 1`, `id: 1` with explicit `z`, `tabOrder`, and gutters) alongside intact desktop layouts (`id: 0`). Because Microsoft *Publish to web* excludes mobile layouts and requires an Entra ID work tenant, `scripts/build_web_demo.py` also generates a hardened static GitHub Pages companion (`docs/index.html`) directly from the same Star Schema CSVs with 1:1 metric parity, CSP/SRI security headers, Esri ArcGIS dark/light interactive maps, and zero-JS progressive fallback.
+- **Automated Weekly Data Refresh (Zero Git Bloat):** `.github/workflows/refresh-data.yml` runs every Monday at `06:00 UTC` (plus manual trigger), pulling fresh `datasd.org` 311 CSVs (`--refresh`), rebuilding `docs/index.html`, enforcing the full `unittest` suite, deploying `docs/` via `actions/deploy-pages`, and uploading fresh Star Schema CSVs to the rolling `latest-data` GitHub Release instead of bloating Git commit history with 11 MB CSV diffs.
 - **Geospatial & Security Metadata:** `Latitude`, `Longitude`, and `ZipCode` carry native geographic `dataCategory` tags; `DimDistrict` includes a Dynamic RLS `DistrictManager` role (`[ManagerEmail] == USERPRINCIPALNAME()`) using RFC 2606 `@example.com` demo identifiers (note: production deployments should pair RLS with Entra ID security groups and Object-Level Security where needed).
 
 ---
@@ -72,25 +74,30 @@ Defined in [FactServiceRequests.tmdl](powerbi/SanDiego_GIS_Operations.SemanticMo
 
 ```text
 sd-gis-utility-powerbi-dashboard/
-├── data/                                      # Full-population Star Schema CSVs (118,957 rows) + dataset_summary.json
+├── .github/workflows/
+│   └── refresh-data.yml                       # Weekly datasd.org ETL + tests + GitHub Pages + latest-data Release
+├── data/                                      # Baseline full-population Star Schema CSVs (118,957 rows) + dataset_summary.json
+├── docs/
+│   └── index.html                             # Hardened interactive GitHub Pages companion (1:1 VertiPaq parity)
 ├── powerbi/
 │   ├── SanDiego_GIS_Operations.pbip           # Open directly in Power BI Desktop
 │   ├── SanDiego_GIS_Operations.SemanticModel/ # Verified TMDL (model, expressions, relationships, roles, 4 tables)
-│   └── SanDiego_GIS_Operations.Report/        # PBIR v1.0 report with 3 pages (11 bound visual containers)
+│   └── SanDiego_GIS_Operations.Report/        # PBIR v1.0 report with 3 pages (Desktop id=0 + Mobile 324px id=1 layouts)
 ├── scripts/
-│   └── build_star_schema.py                   # Zero-dependency Python 3.10+ ETL with CWE-1236 sanitization
-├── tests/
-│   └── test_pipeline_and_model.py             # Unit tests + TMDL/PBIR/CSV integrity assertions
-└── docs/screenshots/                          # Target folder for live Power BI Desktop captures
+│   ├── build_star_schema.py                   # Zero-dependency Python 3.10+ ETL (--refresh, CWE-1236 sanitization)
+│   └── build_web_demo.py                      # Generates docs/index.html dynamically from Star Schema CSVs
+└── tests/
+    └── test_pipeline_and_model.py             # Full-population FK, TMDL, PBIR, XSS, and parity test suite
 ```
 
 ---
 
 ## How to Run, Verify, and Open in Power BI Desktop
 
-1. **Rebuild Star Schema from Live City of San Diego Open Data (Python 3.10+):**
+1. **Rebuild Star Schema & Web Preview from Live City of San Diego Open Data (Python 3.10+):**
    ```bash
-   python scripts/build_star_schema.py
+   python scripts/build_star_schema.py --refresh
+   python scripts/build_web_demo.py
    ```
 2. **Run Automated Unit & Model Integrity Tests:**
    ```bash

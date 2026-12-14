@@ -1,0 +1,83 @@
+name: Weekly Data Refresh & GitHub Pages Deploy
+
+on:
+  schedule:
+    # Weekly refresh every Monday at 06:00 UTC (22:00 PST Sunday)
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "scripts/build_web_demo.py"
+      - "scripts/build_star_schema.py"
+      - "tests/**"
+      - ".github/workflows/refresh-data.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-and-data-refresh"
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh San Diego 311 Star Schema CSVs from datasd.org
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python scripts/build_star_schema.py --refresh
+
+      - name: Rebuild interactive GitHub Pages preview (docs/index.html)
+        run: python scripts/build_web_demo.py
+
+      - name: Run full data, TMDL, PBIR, XSS, and parity unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact (docs/)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Publish fresh Star Schema CSVs to rolling latest-data Release (0 MB Git bloat)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view latest-data >/dev/null 2>&1; then
+            gh release create latest-data \
+              --title "Latest San Diego 311 Star Schema CSVs" \
+              --notes "Rolling weekly snapshot refreshed automatically from datasd.org via GitHub Actions. Download these CSVs into data/ to refresh SanDiego_GIS_Operations.pbip in Power BI Desktop with zero Git history bloat."
+          fi
+          gh release upload latest-data \
+            data/fact_service_requests.csv \
+            data/dim_date.csv \
+            data/dim_district.csv \
+            data/dim_service_type.csv \
+            data/dataset_summary.json \
+            --clobber
+
+  deploy-pages:
+    needs: refresh-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

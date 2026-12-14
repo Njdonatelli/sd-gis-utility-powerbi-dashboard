@@ -9,6 +9,8 @@ and emits the complete Star Schema (no arbitrary downsampling) into data/.
 
 from __future__ import annotations
 
+import argparse
+import calendar
 import csv
 import json
 import re
@@ -28,15 +30,25 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = REPO_ROOT / ".cache_raw"
 DATA_DIR = REPO_ROOT / "data"
 
-SOURCES: dict[str, str] = {
-    "open": "https://seshat.datasd.org/get_it_done_reports/get_it_done_requests_open_datasd.csv",
-    "closed_2026": "https://seshat.datasd.org/get_it_done_reports/get_it_done_requests_closed_2026_datasd.csv",
-    "closed_2025": "https://seshat.datasd.org/get_it_done_reports/get_it_done_requests_closed_2025_datasd.csv",
-}
-
 MAX_DOWNLOAD_BYTES = 300 * 1024 * 1024  # 300 MB safety cap per CSV
 SLA_BENCHMARK_DAYS = 30.0  # Internal operational benchmark (30-day target; not a statutory City SLA)
 MIN_DT = datetime(2025, 1, 1, 0, 0, 0)
+
+
+def build_sources(max_year: int | None = None) -> dict[str, str]:
+    """Return datasd.org open + annual closed CSV URLs from MIN_DT.year through current year."""
+    top_year = max(max_year or date.today().year, 2026)
+    sources: dict[str, str] = {
+        "open": "https://seshat.datasd.org/get_it_done_reports/get_it_done_requests_open_datasd.csv",
+    }
+    for yr in range(top_year, MIN_DT.year - 1, -1):
+        sources[f"closed_{yr}"] = (
+            f"https://seshat.datasd.org/get_it_done_reports/get_it_done_requests_closed_{yr}_datasd.csv"
+        )
+    return sources
+
+
+SOURCES: dict[str, str] = build_sources(2026)
 
 # San Diego municipal bounding box (WGS84)
 SD_LAT_MIN, SD_LAT_MAX = 32.53, 33.12
@@ -117,17 +129,17 @@ def classify_domain(service_name: str, department_code: str = "") -> str:
     return "Roadway & ROW Infrastructure"
 
 
-def download_if_missing(name: str, url: str) -> Path:
+def download_if_missing(name: str, url: str, *, force_refresh: bool = False, optional: bool = False) -> Path | None:
     """Atomically download a CSV with HTTP status, content-type, and max-byte safeguards."""
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     dest = RAW_DIR / f"{name}.csv"
     marker = RAW_DIR / f"{name}.complete"
-    if dest.exists() and marker.exists():
+    if not force_refresh and dest.exists() and marker.exists():
         print(f"Using verified cache {dest.name} ({dest.stat().st_size / 1e6:.1f} MB)")
         return dest
 
     # Reuse already-complete downloads from prior run if full file exists
-    if dest.exists() and dest.stat().st_size > 20_000_000:
+    if not force_refresh and dest.exists() and dest.stat().st_size > 20_000_000:
         marker.write_text("ok\n", encoding="utf-8")
         print(f"Marked existing cache {dest.name} ({dest.stat().st_size / 1e6:.1f} MB)")
         return dest
@@ -153,6 +165,13 @@ def download_if_missing(name: str, url: str) -> Path:
                 out.write(chunk)
         tmp.replace(dest)
         marker.write_text(f"{written}\n", encoding="utf-8")
+    except urllib.error.HTTPError as exc:
+        if tmp.exists():
+            tmp.unlink()
+        if optional and exc.code == 404:
+            print(f"Optional future-year source not yet published (404): {url}")
+            return None
+        raise RuntimeError(f"Failed downloading {url}: HTTP {exc.code}") from exc
     except (urllib.error.URLError, TimeoutError, OSError, RuntimeError) as exc:
         if tmp.exists():
             tmp.unlink()
@@ -224,12 +243,13 @@ def parse_source_row(row: dict[str, str], seen_ids: set[str]) -> tuple[dict[str,
 
 
 def build_dim_date(start_year: int, end_year: int, max_fact_date: date) -> list[dict[str, Any]]:
-    """Build contiguous full-year DimDate table with numeric sort keys and HasFactData flag."""
+    """Build contiguous full-year DimDate table with numeric sort keys, HasFactData, and IsCompleteMonth."""
     rows: list[dict[str, Any]] = []
     cur = date(start_year, 1, 1)
     end_d = date(end_year, 12, 31)
     while cur <= end_d:
         qtr = (cur.month - 1) // 3 + 1
+        month_end = date(cur.year, cur.month, calendar.monthrange(cur.year, cur.month)[1])
         rows.append(
             {
                 "DateKey": int(cur.strftime("%Y%m%d")),
@@ -248,6 +268,7 @@ def build_dim_date(start_year: int, end_year: int, max_fact_date: date) -> list[
                 "DayName": cur.strftime("%A"),
                 "IsWeekend": "Weekend" if cur.weekday() >= 5 else "Weekday",
                 "HasFactData": 1 if cur <= max_fact_date else 0,
+                "IsCompleteMonth": 1 if month_end <= max_fact_date else 0,
             }
         )
         cur += timedelta(days=1)
@@ -262,14 +283,26 @@ def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, Any]]) -> 
         writer.writerows(rows)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Build City of San Diego 311 GIS Star Schema CSVs.")
+    parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help="Force fresh downloads from seshat.datasd.org instead of using .cache_raw/.",
+    )
+    args = parser.parse_args(argv)
+
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     seen_ids: set[str] = set()
     records: list[dict[str, Any]] = []
     drop_counts: Counter[str] = Counter()
 
-    for name, url in SOURCES.items():
-        path = download_if_missing(name, url)
+    active_sources = build_sources()
+    for name, url in active_sources.items():
+        is_optional = name.startswith("closed_") and int(name.split("_")[1]) > 2026
+        path = download_if_missing(name, url, force_refresh=args.refresh, optional=is_optional)
+        if path is None:
+            continue
         with path.open("r", encoding="utf-8", errors="replace", newline="") as fh:
             for row in csv.DictReader(fh):
                 rec, reason = parse_source_row(row, seen_ids)
@@ -407,7 +440,7 @@ def main() -> None:
     }
 
     summary = {
-        "source": "City of San Diego Open Data Portal (Get It Done 311, 2025-2026)",
+        "source": f"City of San Diego Open Data Portal (Get It Done 311, {MIN_DT.year}-{end_year})",
         "sampling": "Full population (zero downsampling; 100% of validated utility/infrastructure records)",
         "fact_rows": total_n,
         "dim_date_rows": len(dim_date_rows),
