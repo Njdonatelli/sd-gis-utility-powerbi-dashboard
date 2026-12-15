@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF9F7">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://server.arcgisonline.com https://unpkg.com;">
   <meta name="referrer" content="no-referrer">
   <title>San Diego Municipal GIS &amp; Utility Operations</title>
@@ -12,57 +13,82 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <style>
     :root{
-      --dt-bg:#FAF9F7;--dt-bg-sunk:#F2F0EC;--dt-surface:#FFFFFF;
-      --dt-text:#1A1917;--dt-text-muted:#5C5852;--dt-text-on-signal:#0E0D0C;
+      --dt-bg:#FAF9F7;--dt-bg-sunk:#F2F0EC;--dt-rail-bg:#F2F0EC;--dt-surface:#FFFFFF;
+      --dt-surface-hover:#F2F0EC;--dt-surface-active:#E4E1DB;--dt-surface-selected:#E9F1FB;
+      --dt-disabled-bg:#F2F0EC;--dt-disabled-text:#7D7871;--dt-disabled-border:#E4E1DB;
+      --dt-text:#1A1917;--dt-text-muted:#5C5852;--dt-text-faint:#7D7871;--dt-text-on-signal:#0E0D0C;
       --dt-border:#E4E1DB;--dt-border-strong:#7D7871;
-      --dt-signal:#E85D10;--dt-signal-hover:#C44A08;--dt-signal-tint:#FFF4EC;--dt-signal-text:#9A3B08;--dt-focus:#E85D10;
+      --dt-signal:#E85D10;--dt-signal-hover:#F97A38;--dt-signal-active:#FF9F6B;--dt-signal-tint:#FFF4EC;--dt-signal-text:#9A3B08;--dt-focus:#E85D10;
       --dt-success:#1F7A4D;--dt-success-tint:#E8F5EE;--dt-warning:#8A6100;--dt-warning-tint:#FFF6DD;
-      --dt-danger:#B42318;--dt-danger-tint:#FDECEA;
+      --dt-danger:#B42318;--dt-danger-tint:#FDECEA;--dt-info:#1E5FA8;--dt-info-tint:#E9F1FB;
       --dt-elev-1-bg:#FFFFFF;--dt-elev-1-line:#E4E1DB;--dt-elev-1-shadow:0 1px 2px rgba(14,13,12,.06),0 1px 1px rgba(14,13,12,.04);
+      --dt-elev-2-bg:#FFFFFF;--dt-elev-2-line:#CFCBC2;--dt-elev-2-shadow:0 2px 4px rgba(14,13,12,.06),0 4px 12px rgba(14,13,12,.07);
       --dt-data-1:#E85D10;--dt-data-2:#1F7A4D;--dt-data-3:#0E8F99;--dt-data-4:#1E5FA8;
       --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
       --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-      --dt-radius-xs:2px;--dt-radius-sm:4px;--dt-radius-md:6px;
+      --dt-space-half:2px;--dt-radius-xs:2px;--dt-radius-sm:4px;--dt-radius-md:6px;
+      --dt-control-sm:32px;--dt-control-md:36px;--dt-control-lg:44px;
+      --dt-z-sticky:100;--dt-z-dropdown:200;--dt-z-popover:300;--dt-z-modal:400;
       --dt-ease:cubic-bezier(.2,0,0,1);
       color-scheme:light;
+      accent-color:var(--dt-signal);
+      caret-color:var(--dt-signal);
+      scrollbar-color:#CFCBC2 transparent;
     }
-    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-      --dt-bg:#0E0D0C;--dt-bg-sunk:#080807;--dt-surface:#1A1917;
-      --dt-text:#FAF9F7;--dt-text-muted:#B0ABA1;--dt-text-on-signal:#0E0D0C;
+    :root[data-theme="dark"]{
+      --dt-bg:#141312;--dt-bg-sunk:#10100F;--dt-rail-bg:#10100F;--dt-surface:#1E1D1B;
+      --dt-surface-hover:#2B2926;--dt-surface-active:#37342F;--dt-surface-selected:#0E1A28;
+      --dt-disabled-bg:#1A1917;--dt-disabled-text:#7D7871;--dt-disabled-border:#2B2926;
+      --dt-text:#FAF9F7;--dt-text-muted:#A8A399;--dt-text-faint:#7D7871;--dt-text-on-signal:#0E0D0C;
       --dt-border:#2B2926;--dt-border-strong:#7D7871;
-      --dt-signal:#F97A38;--dt-signal-hover:#FF9F6B;--dt-signal-tint:#2A150A;--dt-signal-text:#FF9F6B;--dt-focus:#F97A38;
-      --dt-success:#4FBF85;--dt-success-tint:#0D2318;--dt-warning:#E8B93A;--dt-warning-tint:#2A2008;
-      --dt-danger:#F2726A;--dt-danger-tint:#2B100D;
-      --dt-elev-1-bg:#1A1917;--dt-elev-1-line:#423F3A;--dt-elev-1-shadow:0 1px 2px rgba(0,0,0,.5);
+      --dt-signal:#F97A38;--dt-signal-hover:#FF9F6B;--dt-signal-active:#FFC5A1;--dt-signal-tint:#2A150A;--dt-signal-text:#FF9F6B;--dt-focus:#F97A38;
+      --dt-success:#4FBF85;--dt-success-tint:#0E2419;--dt-warning:#E8B93A;--dt-warning-tint:#2A2008;
+      --dt-danger:#F2726A;--dt-danger-tint:#2B100D;--dt-info:#6BA9EE;--dt-info-tint:#0E1A28;
+      --dt-elev-1-bg:#1E1D1B;--dt-elev-1-line:#423F3A;--dt-elev-1-shadow:0 1px 2px rgba(0,0,0,.5);
+      --dt-elev-2-bg:#2B2926;--dt-elev-2-line:#423F3A;--dt-elev-2-shadow:0 2px 4px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.45);
       --dt-data-1:#FF8A45;--dt-data-2:#4FBF85;--dt-data-3:#3FC5CF;--dt-data-4:#6BA9EE;
       color-scheme:dark;
-    }}
+      scrollbar-color:#423F3A transparent;
+    }
     *{box-sizing:border-box}
-    ::selection{background:var(--dt-signal);color:var(--dt-text-on-signal)}
-    html{scrollbar-color:var(--dt-border-strong) var(--dt-bg)}
-    html,body{margin:0;max-width:100%;overflow-x:hidden;background:var(--dt-bg);color:var(--dt-text);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;caret-color:var(--dt-signal)}
+    ::selection{background:var(--dt-signal-tint);color:var(--dt-text)}
+    html,body{margin:0;max-width:100%;overflow-x:hidden;background:var(--dt-bg);color:var(--dt-text);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0ms!important;animation-duration:0ms!important}}
     a{color:var(--dt-signal-text);text-underline-offset:3px}
     a:hover{color:var(--dt-signal)}
     h1,h2,h3,p,code{overflow-wrap:anywhere}
     code,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-    :focus-visible{outline:2px solid var(--dt-focus);outline-offset:2px}
-    h1,h2,h3{margin:0;letter-spacing:-.022em;color:var(--dt-text)}
-    h1{font:700 26px/1.18 var(--sans)}
-    h2{font:600 19px/1.32 var(--sans)}
-    h1 .dot,h2 .dot{color:var(--dt-signal)}
+    :focus-visible{outline:2px solid var(--dt-focus);outline-offset:2px;border-radius:var(--dt-radius-xs)}
+    h1,h2,h3{margin:0;letter-spacing:-.018em;color:var(--dt-text)}
+    h1{font:700 24px/1.2 var(--sans)}
+    h2{font:600 18px/1.3 var(--sans)}
 
     .wrap{max-width:1080px;margin:0 auto;padding:16px 14px 48px 14px}
     header{padding-bottom:12px;border-bottom:1px solid var(--dt-border);margin-bottom:14px}
+    .header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .theme-toggle{
+      flex:none;display:inline-flex;align-items:center;gap:6px;
+      min-height:var(--dt-control-md);padding:0 12px;
+      border:1px solid var(--dt-border-strong);border-radius:var(--dt-radius-sm);
+      background:var(--dt-surface);color:var(--dt-text);
+      font:500 12px/1.25 var(--mono);cursor:pointer;white-space:nowrap;
+      transition:background 120ms var(--dt-ease),border-color 120ms var(--dt-ease);
+    }
+    .theme-toggle:hover{background:var(--dt-surface-hover)}
+    .theme-toggle:active{background:var(--dt-surface-active)}
+    .no-js .theme-toggle{display:none}
     .subtitle{margin:6px 0 0 0;color:var(--dt-text-muted);font:400 13.5px/1.45 var(--sans)}
     .header-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px;font:500 12px/1.45 var(--mono);color:var(--dt-text-muted)}
 
     /* Collapsible Power BI model provenance drawer */
-    details.drawer{margin-top:10px;border:1px solid var(--dt-border);border-radius:var(--dt-radius-sm);background:var(--dt-bg-sunk)}
+    details.drawer{margin-top:10px;border:1px solid var(--dt-border);border-radius:var(--dt-radius-sm);background:var(--dt-rail-bg)}
     details.drawer summary{
-      list-style:none;cursor:pointer;padding:10px 12px;min-height:44px;
+      list-style:none;cursor:pointer;padding:10px 12px;min-height:var(--dt-control-lg);
       display:flex;align-items:center;justify-content:space-between;gap:8px;
       font:500 13px/1.4 var(--sans);color:var(--dt-text);user-select:none;
+      transition:background 120ms var(--dt-ease);
     }
+    details.drawer summary:hover{background:var(--dt-surface-hover)}
     details.drawer summary::-webkit-details-marker{display:none}
     details.drawer summary .chev{font:500 11px/1 var(--mono);color:var(--dt-text-muted)}
     details.drawer[open] summary .chev{transform:rotate(180deg)}
@@ -95,11 +121,13 @@
     }
     .filter-actions{display:flex;justify-content:flex-end;margin-top:10px}
     .btn-reset{
-      min-height:44px;padding:8px 14px;border-radius:var(--dt-radius-sm);
-      border:1px solid var(--dt-border-strong);background:transparent;color:var(--dt-text);
+      min-height:var(--dt-control-md);padding:6px 14px;border-radius:var(--dt-radius-sm);
+      border:1px solid var(--dt-border-strong);background:var(--dt-surface);color:var(--dt-text);
       font:500 13px/1.4 var(--sans);cursor:pointer;
+      transition:background 120ms var(--dt-ease),border-color 120ms var(--dt-ease);
     }
-    .btn-reset:hover{border-color:var(--dt-signal);color:var(--dt-signal)}
+    .btn-reset:hover{background:var(--dt-surface-hover)}
+    .btn-reset:active{background:var(--dt-surface-active)}
     .btn-reset[hidden]{display:none}
 
     /* Single-row 3-column pure-CSS radio tabs */
@@ -107,15 +135,21 @@
     .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-bottom:1px solid var(--dt-border);margin-bottom:16px;padding-bottom:10px}
     .tab-btn{
       display:flex;align-items:center;justify-content:center;text-align:center;
-      min-height:44px;padding:8px 6px;border-radius:var(--dt-radius-sm);
-      border:1px solid var(--dt-border-strong);background:transparent;color:var(--dt-text);
+      min-height:var(--dt-control-lg);padding:8px 6px;border-radius:var(--dt-radius-sm);
+      border:1px solid var(--dt-border-strong);background:var(--dt-surface);color:var(--dt-text);
       font:500 13.5px/1.35 var(--sans);cursor:pointer;user-select:none;white-space:nowrap;
-      transition:background 60ms var(--dt-ease),border-color 60ms var(--dt-ease);
+      transition:background 120ms var(--dt-ease),border-color 120ms var(--dt-ease);
     }
+    .tab-btn:hover{background:var(--dt-surface-hover)}
     #tab1:checked ~ .tabs label[for="tab1"],
     #tab2:checked ~ .tabs label[for="tab2"],
     #tab3:checked ~ .tabs label[for="tab3"]{
       background:var(--dt-signal);color:var(--dt-text-on-signal);border-color:var(--dt-signal);font-weight:600;
+    }
+    #tab1:checked ~ .tabs label[for="tab1"]:hover,
+    #tab2:checked ~ .tabs label[for="tab2"]:hover,
+    #tab3:checked ~ .tabs label[for="tab3"]:hover{
+      background:var(--dt-signal-hover);border-color:var(--dt-signal-hover);
     }
     #tab1:focus-visible ~ .tabs label[for="tab1"],
     #tab2:focus-visible ~ .tabs label[for="tab2"],
@@ -127,7 +161,7 @@
     #tab2:checked ~ #p2,
     #tab3:checked ~ #p3{display:block}
 
-    .callout{border:1px solid var(--dt-border-strong);background:var(--dt-signal-tint);padding:12px 14px;border-radius:var(--dt-radius-sm);font:400 13.5px/1.5 var(--sans);margin-bottom:14px}
+    .callout{border:1px solid var(--dt-border-strong);background:var(--dt-info-tint);padding:12px 14px;border-radius:var(--dt-radius-sm);font:400 13.5px/1.5 var(--sans);margin-bottom:14px}
     .kpi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
     @media (max-width:860px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-grid .metric:last-child{grid-column:1 / -1}}
     .card{background:var(--dt-elev-1-bg);border:1px solid var(--dt-elev-1-line);border-radius:var(--dt-radius-md);box-shadow:var(--dt-elev-1-shadow);padding:14px 16px}
@@ -146,6 +180,7 @@
     table{border-collapse:collapse;width:100%;font:400 13px/1.45 var(--sans)}
     th{font:500 11px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dt-text-muted);text-align:left;padding:9px 8px;border-bottom:1px solid var(--dt-border);white-space:nowrap}
     td{padding:9px 8px;border-bottom:1px solid var(--dt-border);vertical-align:top}
+    tbody tr:hover{background:var(--dt-surface-hover)}
     tr:last-child td{border-bottom:none}
     th.num,td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
     .subcell{display:block;font:400 12px/1.35 var(--sans);color:var(--dt-text-muted);margin-top:2px}
@@ -194,7 +229,7 @@
         color-scheme:light;
       }
       body{background:#FFFFFF;color:#1A1917;font-size:12px}
-      .filter-drawer,.tabs,.nojs-note,details.drawer{display:none!important}
+      .filter-drawer,.tabs,.nojs-note,details.drawer,.theme-toggle{display:none!important}
       .panel{display:block!important;page-break-after:always}
       .panel:last-of-type{page-break-after:auto}
       .section,.card{box-shadow:none;break-inside:avoid}
@@ -206,7 +241,10 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>San Diego Municipal GIS &amp; Utility Operations<span class="dot">.</span></h1>
+    <div class="header-top">
+      <h1>San Diego Municipal GIS &amp; Utility Operations</h1>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">Dark theme</button>
+    </div>
     <p class="subtitle">118,957 real City of San Diego 311 utility &amp; infrastructure requests (2025&ndash;2026) &middot; Updated 2026-12-04</p>
     <div class="header-meta">
       <span id="scopeBadge">SCOPE: All 9 Council Districts</span>
@@ -273,13 +311,13 @@
     <div class="kpi-grid" id="kpiGrid"><div class="card metric"><div class="k">Total Requests</div><div class="v">118,957</div><div class="s">8,986 external referrals</div></div><div class="card metric"><div class="k">Municipal Closures</div><div class="v">85,184</div><div class="s">True closure: 71.6%</div></div><div class="card metric"><div class="k">Open Backlog</div><div class="v">24,787</div><div class="s">Avg open age: 288.4d</div></div><div class="card metric"><div class="k">30-Day SLA Rate</div><div class="v">77.2%</div><div class="s">Closed within &lt;=30d</div></div><div class="card metric"><div class="k">Median Resolution</div><div class="v">5.0d</div><div class="s">Mean: 36.9d</div></div></div>
 
     <div class="section card">
-      <h2>Requests by Asset Category<span class="dot">.</span></h2>
+      <h2>Requests by Asset Category</h2>
       <p class="subnote">Bars scale honestly to 100% of the active slice. External <code>Referred</code> tickets are separated from municipal closures.</p>
       <div id="catBars"><div class="bar-row"><div class="bar-head"><span>Roadway &amp; ROW Infrastructure</span><span class="mono">64,416 (54.2%)</span></div><div class="bar-track"><div class="bar-fill" style="width:54.2%;background:var(--dt-data-3)"></div></div></div><div class="bar-row"><div class="bar-head"><span>Traffic Signals &amp; Controls</span><span class="mono">27,264 (22.9%)</span></div><div class="bar-track"><div class="bar-fill" style="width:22.9%;background:var(--dt-data-4)"></div></div></div><div class="bar-row"><div class="bar-head"><span>Electrical &amp; Street Lighting</span><span class="mono">16,648 (14.0%)</span></div><div class="bar-track"><div class="bar-fill" style="width:14.0%;background:var(--dt-data-1)"></div></div></div><div class="bar-row"><div class="bar-head"><span>Stormwater &amp; Drainage</span><span class="mono">10,629 (8.9%)</span></div><div class="bar-track"><div class="bar-fill" style="width:8.9%;background:var(--dt-data-2)"></div></div></div></div>
     </div>
 
     <div class="section">
-      <h2>Council District Performance<span class="dot">.</span></h2>
+      <h2>Council District Performance</h2>
       <p class="subnote">30-day target is an internal operational benchmark. Badges flag SLA below 75% (red) or 75&ndash;79.9% (amber).</p>
       <div class="tablewrap">
         <table>
@@ -301,7 +339,7 @@
   <!-- PAGE 2: GIS SPATIAL HOTSPOTS -->
   <section id="p2" class="panel" role="tabpanel">
     <div class="section card">
-      <h2>Incident Hotspots<span class="dot">.</span></h2>
+      <h2>Incident Hotspots</h2>
       <p class="subnote">Proportional stratified sample (1,213 real WGS84 coordinates, min 120/category) preserving true municipal category share. Tap any marker for details.</p>
       <div class="legend" id="mapLegend"><span class="leg-item"><span class="swatch" style="background:var(--dt-data-1)"></span>Electrical &amp; Street Lighting</span><span class="leg-item"><span class="swatch" style="background:var(--dt-data-2)"></span>Stormwater &amp; Drainage</span><span class="leg-item"><span class="swatch" style="background:var(--dt-data-3)"></span>Roadway &amp; ROW Infrastructure</span><span class="leg-item"><span class="swatch" style="background:var(--dt-data-4)"></span>Traffic Signals &amp; Controls</span></div>
       <div id="leafletMap"></div>
@@ -309,7 +347,7 @@
     </div>
 
     <div class="section">
-      <h2>Top 10 Open Backlog Communities<span class="dot">.</span></h2>
+      <h2>Top 10 Open Backlog Communities</h2>
       <p class="subnote">Ranked across all San Diego community plans by active unresolved ticket count and average open age.</p>
       <div class="tablewrap">
         <table>
@@ -330,7 +368,7 @@
   <!-- PAGE 3: SLA & TIME INTELLIGENCE -->
   <section id="p3" class="panel" role="tabpanel">
     <div class="section card">
-      <h2>Monthly Inflow vs. Closures<span class="dot">.</span></h2>
+      <h2>Monthly Inflow vs. Closures</h2>
       <p class="subnote">Incoming requests by request month vs. municipal closures by completion month across complete calendar months only (matches Power BI <code>DimDate[IsCompleteMonth] = 1</code>).</p>
       <div class="legend">
         <span class="leg-item"><span class="swatch" style="background:var(--dt-data-1)"></span>Incoming Requests</span>
@@ -341,7 +379,7 @@
     </div>
 
     <div class="section">
-      <h2>SLA by Asset Category<span class="dot">.</span></h2>
+      <h2>SLA by Asset Category</h2>
       <p class="subnote">Excludes external <code>Referred</code> tickets so median, mean (&mu;), and 30-day SLA reflect municipal crew performance.</p>
       <div class="tablewrap">
         <table>
@@ -420,8 +458,7 @@ function getCatColorHex(cat) {
 }
 
 function isDarkActive() {
-  if (document.documentElement.getAttribute("data-theme") === "light") return false;
-  return Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  return document.documentElement.getAttribute("data-theme") === "dark";
 }
 
 function exactMedian(histMap) {
@@ -795,15 +832,38 @@ if (window.matchMedia && window.matchMedia("(min-width: 640px)").matches) {
   filterDrawer.open = true;
 }
 
-// Live OS theme swap updates Esri dark/light basemap + marker tokens immediately
-if (window.matchMedia) {
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+// Light-first default with explicit Dark theme toggle (strict 'dark' | 'light' allowlist)
+(function initThemeToggle() {
+  const root = document.documentElement;
+  const KEY = "dt-theme";
+  const btn = document.getElementById("themeToggle");
+  function applyTheme(mode) {
+    const dark = mode === "dark";
+    if (dark) root.setAttribute("data-theme", "dark");
+    else root.removeAttribute("data-theme");
+    if (btn) {
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      btn.textContent = dark ? "Light theme" : "Dark theme";
+    }
     if (mapObj && !mapFallbackForced) {
       attachEsriLayers();
       renderLeafletMarkers();
     }
-  });
-}
+  }
+  let stored = null;
+  try {
+    const v = localStorage.getItem(KEY);
+    if (v === "dark" || v === "light") stored = v;
+  } catch (e) {}
+  applyTheme(stored || "light");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const next = isDarkActive() ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  }
+})();
 
 syncTabAria();
 renderAll();
